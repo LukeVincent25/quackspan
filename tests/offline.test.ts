@@ -1,6 +1,17 @@
 import type { ClientSnap } from '@shared/types'
 import { describe, expect, it } from 'vitest'
+import { prefersOffline } from '../client/src/link'
 import { createOfflinePond } from '../client/src/offline'
+
+describe('pages default', () => {
+  it('stays offline on GitHub Pages unless a server URL is set', () => {
+    expect(prefersOffline({ configured: null, hostname: 'lukevincent25.github.io', assetBase: '/quackspan/' })).toBe(true)
+    expect(prefersOffline({ configured: null, hostname: '127.0.0.1', assetBase: '/quackspan/' })).toBe(true)
+    expect(prefersOffline({ configured: null, hostname: '127.0.0.1', assetBase: '/' })).toBe(false)
+    expect(prefersOffline({ configured: 'https://pond.example', hostname: 'lukevincent25.github.io', assetBase: '/quackspan/' })).toBe(false)
+    expect(prefersOffline({ configured: 'offline', hostname: '127.0.0.1', assetBase: '/' })).toBe(true)
+  })
+})
 
 describe('offline pond', () => {
   it('starts one hunter against three duck bots with a full table', () => {

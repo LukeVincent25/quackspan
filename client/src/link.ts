@@ -37,9 +37,18 @@ async function probe(base: string, signal: AbortSignal): Promise<boolean> {
   }
 }
 
+export function prefersOffline(opts: { configured: string | 'offline' | null; hostname: string; assetBase: string }): boolean {
+  if (opts.configured === 'offline') return true
+  if (opts.configured) return false
+  if (opts.hostname.endsWith('github.io')) return true
+  return opts.assetBase.replace(/\/$/, '') === '/quackspan'
+}
+
 export async function resolvePondMode(signal: AbortSignal): Promise<{ mode: PondMode; notice?: string }> {
   const configured = configuredServer()
-  if (configured === 'offline') return { mode: 'offline' }
+  if (prefersOffline({ configured, hostname: location.hostname, assetBase: import.meta.env.VITE_BASE ?? '' })) {
+    return { mode: 'offline' }
+  }
   const base = configured ?? location.origin
   const reachable = await probe(base, signal)
   if (signal.aborted) return { mode: 'offline' }
