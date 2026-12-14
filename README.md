@@ -65,4 +65,4 @@ Copy the service URL into the Pages link above. The server allows any browser or
 
 Build the client, then run `npm start` on any Node 20+ host. The process serves HTTP and Socket.IO on one port. Set `PORT` to whatever the platform gives you.
 
-GitHub Pages deploys on every push to `main` through `.github/workflows/pages.yml`. The workflow source has to be selected for Pages (Settings → Pages → Build and deployment → GitHub Actions) the first time.
+GitHub Pages deploys on every push to `main` through `.github/workflows/pages.yml`. That workflow builds the client with `VITE_BASE=/quackspan/` and publishes the static files to the `gh-pages` branch, which is the Pages source.
